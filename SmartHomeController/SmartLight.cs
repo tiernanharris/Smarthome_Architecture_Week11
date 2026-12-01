@@ -48,6 +48,14 @@ namespace SmartHomeController
             base.GetStatus();
             Console.WriteLine($"Brightness: {Brightness}%, Colour: {Colour}");
         }
-
+        public virtual string ToCsv()
+        {
+            return $"{DeviceID},{DeviceName},{Status},{Brightness},{Colour}";
+        }
+        public override string ToCsv()
+        {
+            return $"Light, {base.ToCsv()},{Brightness},{Colour}";
+        }
+        }
     }
 }
